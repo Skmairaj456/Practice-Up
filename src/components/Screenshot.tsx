@@ -1,5 +1,3 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import Image from "next/image";
 import styles from "./Screenshot.module.css";
 
@@ -10,7 +8,8 @@ import styles from "./Screenshot.module.css";
  */
 export default function Screenshot({ file, caption }: { file: string; caption: string }) {
   const src = `/screenshots/${file}`;
-  const exists = existsSync(join(process.cwd(), "public", "screenshots", file));
+  // Listed at build time in next.config.ts; rebuild after adding a screenshot.
+  const exists = (process.env.SCREENSHOTS ?? "").split(",").includes(file);
 
   return (
     <figure className={styles.figure}>

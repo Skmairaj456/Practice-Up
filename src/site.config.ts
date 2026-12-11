@@ -49,6 +49,8 @@ export function isPlaceholder(value: string): boolean {
 /** Absolute site URL, used for metadata, sitemap and robots.txt. */
 export function siteUrl(): URL {
   if (!isPlaceholder(site.domain)) return new URL(`https://${site.domain}`);
+  // Before the domain is set: SITE_URL (e.g. a workers.dev address), or Vercel's own URL.
+  if (process.env.SITE_URL) return new URL(process.env.SITE_URL);
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (vercel) return new URL(`https://${vercel}`);
   return new URL("http://localhost:3000");

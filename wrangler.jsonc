@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "practice-up",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference, required by OpenNext. Must match "name" above.
+    { "binding": "WORKER_SELF_REFERENCE", "service": "practice-up" }
+  ],
+  // Resizes next/image images (Cloudflare Images; free tier covers this site).
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true }
+}

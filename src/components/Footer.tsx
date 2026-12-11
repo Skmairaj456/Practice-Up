@@ -1,18 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import { isPlaceholder, phoneDigits, site } from "@/site.config";
 import styles from "./Footer.module.css";
 
-/** Current year, cached for a day so pages stay static. */
-async function currentYear() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-}
+/** Year the site was built (set in next.config.ts), so pages stay fully static. */
+const year = process.env.BUILD_YEAR;
 
-export default async function Footer() {
-  const year = await currentYear();
+export default function Footer() {
   const tel = phoneDigits(site.phone);
 
   return (
