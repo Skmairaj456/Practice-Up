@@ -1,0 +1,20 @@
+.side h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.side :global(.btn) {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 900px) {
+  .side {
+    grid-column: 1 / span 4;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+
+  .list {
+    grid-column: 6 / span 7;
+  }
+}

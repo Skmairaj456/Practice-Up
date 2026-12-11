@@ -1,0 +1,76 @@
+.figure {
+  margin: 0;
+}
+
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  background: #f4f2ed;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d6d2c8;
+}
+
+.address {
+  flex: 1;
+  max-width: 260px;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: #f4f2ed;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+
+.placeholder span {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+.caption {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}
+
+.caption a {
+  margin-left: 0.35rem;
+  color: var(--accent);
+  white-space: nowrap;
+}

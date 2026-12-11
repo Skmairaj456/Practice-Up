@@ -1,0 +1,142 @@
+.toc {
+  margin-top: 2.5rem;
+}
+
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  font-size: 0.9375rem;
+}
+
+.toc a {
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.toc a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.feature {
+  align-items: center;
+}
+
+.num {
+  margin: 0 0 0.75rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.points {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.points li {
+  padding: 0.7rem 0 0.7rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 1.35rem;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.phone {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .copy {
+    grid-column: 1 / span 5;
+  }
+
+  .shot {
+    grid-column: 7 / span 6;
+  }
+
+  .phone {
+    grid-column: 8 / span 4;
+  }
+
+  .detailsHead {
+    grid-column: 1 / span 4;
+  }
+
+  .detailsList {
+    grid-column: 5 / span 8;
+  }
+}
+
+.detailsList {
+  border-top-color: #cfd8e4;
+}
+
+.detailsList > li {
+  border-bottom-color: #cfd8e4;
+}
+
+.detailsList p {
+  margin: 0;
+}
+
+/* ---------- Clinic dashboard ---------- */
+
+.dashHead {
+  max-width: 40rem;
+  margin-bottom: 2.5rem;
+}
+
+.dashParts {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.dashPartsHead {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.partTitle {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .dashShot {
+    grid-column: 1 / span 7;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .dashQuestions {
+    grid-column: 8 / span 5;
+  }
+
+  .dashPartsHead {
+    grid-column: 1 / span 4;
+  }
+
+  .dashPartsList {
+    grid-column: 5 / span 8;
+  }
+}

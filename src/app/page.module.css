@@ -1,0 +1,372 @@
+/* ---------- Hero ---------- */
+
+.hero {
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.heroGrid {
+  align-items: center;
+}
+
+.heroCopy h1 {
+  max-width: 11.5em;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 2rem;
+}
+
+.heroAlt {
+  margin: 0;
+  color: var(--ink-3);
+}
+
+.heroNote {
+  margin: 2.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+  max-width: 30rem;
+}
+
+.heroPhone {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .heroCopy {
+    grid-column: 1 / span 7;
+  }
+
+  .heroPhone {
+    grid-column: 9 / span 4;
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- Quote band ---------- */
+
+.band {
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.bandQuote {
+  margin: 0;
+  max-width: 24em;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* ---------- Clinic dashboard ---------- */
+
+.dashHead {
+  max-width: 40rem;
+  margin-bottom: 2.5rem;
+}
+
+.dashMore {
+  margin: 1.25rem 0 0;
+}
+
+@media (min-width: 1024px) {
+  .dashShot {
+    grid-column: 1 / span 7;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .dashQuestions {
+    grid-column: 8 / span 5;
+  }
+}
+
+/* ---------- Side heading + body ---------- */
+
+@media (min-width: 900px) {
+  .sideHead {
+    grid-column: 1 / span 4;
+  }
+
+  .sideBody,
+  .timeline,
+  .steps {
+    grid-column: 6 / span 7;
+  }
+}
+
+.sideHead p {
+  max-width: 30ch;
+}
+
+/* ---------- Timeline ---------- */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline li {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+  max-width: none;
+}
+
+.timeline li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline p {
+  margin: 0;
+}
+
+.time {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .timeline li {
+    grid-template-columns: 8.5rem 1fr;
+  }
+}
+
+/* ---------- What it does ---------- */
+
+.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.headRow h2 {
+  margin: 0;
+}
+
+.rowLink {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rowLink:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ---------- Table ---------- */
+
+.narrowHead {
+  max-width: 16em;
+}
+
+.tableWrap {
+  margin-top: 2.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.table th,
+.table td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table thead th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: #f6f5f1;
+}
+
+.table tbody th {
+  width: 28%;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.table td:nth-child(2) {
+  color: var(--ink-3);
+}
+
+.table td:nth-child(3) {
+  color: var(--ink);
+}
+
+.table thead th:nth-child(3) {
+  color: var(--accent);
+}
+
+/* Small screens: each row becomes a short stacked block. */
+@media (max-width: 639px) {
+  .tableWrap {
+    overflow: visible;
+  }
+
+  .table {
+    min-width: 0;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .table tr {
+    display: block;
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .table th,
+  .table td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .table tbody th {
+    width: auto;
+    margin-bottom: 0.5rem;
+  }
+
+  .table td + td {
+    margin-top: 0.5rem;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .table td:nth-child(3)::before {
+    color: var(--accent);
+  }
+}
+
+/* ---------- Steps ---------- */
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2rem;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  max-width: none;
+}
+
+.steps h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.125rem;
+}
+
+.steps p {
+  margin: 0;
+}
+
+.stepNum {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* ---------- Data ---------- */
+
+.facts {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid #cfd8e4;
+}
+
+.facts > div {
+  padding-block: 1.1rem;
+  border-bottom: 1px solid #cfd8e4;
+}
+
+.facts dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.facts dd {
+  margin: 0.2rem 0 0;
+}
+
+@media (min-width: 900px) {
+  .dataCopy {
+    grid-column: 1 / span 5;
+  }
+
+  .facts {
+    grid-column: 7 / span 6;
+  }
+}
+
+/* ---------- Who we are ---------- */
+
+@media (min-width: 900px) {
+  .whoHead {
+    grid-column: 1 / span 4;
+  }
+
+  .whoText {
+    grid-column: 5 / span 7;
+  }
+}

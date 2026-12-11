@@ -1,0 +1,387 @@
+<!doctype html>
+<!--
+  Mock of the Practice Up clinic dashboard, rendered to public/screenshots/dashboard.png
+  by scripts/render-screenshots.mjs. Sample data for a fictional clinic only.
+  Shows only real dashboard features. Replace with a real screenshot when available.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Dashboard · Practice Up</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --line: #e6e8ec;
+    --line-2: #eef0f3;
+    --ink: #121722;
+    --ink-2: #414856;
+    --ink-3: #6b7280;
+    --accent: #0a5baa;
+    --accent-2: #3d82c9;
+    --accent-soft: #e8f0fa;
+    --navy: #0b2a66;
+    --good: #12805c;
+    --good-soft: #e6f4ee;
+    --bad: #b4391f;
+    --bad-soft: #fbece8;
+    --amber: #e0a13a;
+    --grey: #b7bec9;
+    --pale: #dfe5ee;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 1600px; height: 1000px; overflow: hidden;
+    font-family: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+    font-size: 13px; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    display: grid; grid-template-columns: 228px 1fr;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Sidebar */
+  aside {
+    background: #fff; border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; padding: 20px 14px;
+  }
+  .brand { padding: 4px 8px 18px; }
+  .brand img { height: 26px; display: block; }
+  .clinic {
+    margin: 0 4px 18px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+    display: flex; gap: 10px; align-items: center;
+  }
+  .clinic .av {
+    width: 32px; height: 32px; border-radius: 8px; background: #f6e7cf; color: #8a5a12;
+    display: grid; place-items: center; font-weight: 700; font-size: 12px; flex: none;
+  }
+  .clinic b { display: block; font-size: 13px; font-weight: 600; }
+  .clinic span { color: var(--ink-3); font-size: 12px; }
+  nav a {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin: 2px 0;
+    border-radius: 8px; color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 13.5px;
+  }
+  nav a svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+  nav a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  nav .count {
+    margin-left: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 20px;
+    padding: 0 7px; font-size: 11.5px; color: var(--ink-3);
+  }
+  .side-foot { margin-top: auto; padding: 12px; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
+  .side-foot .me { width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+  .side-foot b { display: block; font-size: 12.5px; }
+  .side-foot span { font-size: 11.5px; color: var(--ink-3); }
+
+  /* Main */
+  main { padding: 22px 28px 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .top { display: flex; align-items: center; gap: 16px; }
+  .top h1 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
+  .top .sub { color: var(--ink-3); font-size: 13px; margin-top: 2px; }
+  .seg { margin-left: auto; display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 3px; }
+  .seg span { padding: 6px 14px; border-radius: 6px; color: var(--ink-2); font-weight: 500; }
+  .seg span.on { background: var(--navy); color: #fff; }
+  .doc-filter { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 7px 12px; color: var(--ink-2); font-weight: 500; }
+  .doc-filter svg { width: 14px; height: 14px; stroke: var(--ink-3); fill: none; stroke-width: 2; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .card h2 { margin: 0; font-size: 14px; font-weight: 600; }
+  .card .hint { color: var(--ink-3); font-size: 12px; }
+  .card-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 18px 0; }
+  .card-head .right { margin-left: auto; }
+
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .kpi { padding: 14px 16px 13px; }
+  .kpi .label { color: var(--ink-3); font-size: 12.5px; font-weight: 500; }
+  .kpi .value { font-size: 27px; font-weight: 650; letter-spacing: -0.02em; margin: 4px 0 6px; }
+  .delta { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 20px; }
+  .delta.good { color: var(--good); background: var(--good-soft); }
+  .delta.bad { color: var(--bad); background: var(--bad-soft); }
+  .kpi .vs { color: var(--ink-3); font-size: 11.5px; margin-left: 6px; }
+
+  /* Rows */
+  .row2 { display: grid; grid-template-columns: 1.62fr 1fr; gap: 12px; }
+  .row3 { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 12px; flex: 1; min-height: 0; }
+
+  /* Chart */
+  .legend { display: flex; gap: 14px; color: var(--ink-2); font-size: 12px; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -0.5px; }
+  .chart { padding: 10px 18px 12px; }
+  .chart svg { display: block; }
+  .axis { fill: var(--ink-3); font-size: 11px; }
+
+  /* Heatmap */
+  .heat { padding: 12px 18px 14px; }
+  .heat table { border-collapse: separate; border-spacing: 3px; width: 100%; }
+  .heat th { font-weight: 500; color: var(--ink-3); font-size: 11px; padding: 0 4px 0 0; text-align: left; }
+  .heat thead th { text-align: center; padding: 0 0 2px; font-size: 10.5px; }
+  .heat td { height: 32px; border-radius: 4px; }
+  .heat .scale { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--ink-3); font-size: 11px; }
+  .heat .scale span { display: inline-block; width: 16px; height: 9px; border-radius: 2px; }
+  .card-head h2, .busiest { white-space: nowrap; }
+  .busiest { font-size: 12px; color: var(--ink-2); }
+  .busiest b { color: var(--ink); font-weight: 600; }
+
+  /* Tables / lists */
+  table.list { width: 100%; border-collapse: collapse; }
+  table.list th { text-align: left; font-weight: 500; color: var(--ink-3); font-size: 11.5px; padding: 10px 18px 7px; border-bottom: 1px solid var(--line); }
+  table.list td { padding: 10px 18px; border-bottom: 1px solid var(--line-2); color: var(--ink-2); }
+  table.list tr:last-child td { border-bottom: 0; }
+  table.list td.r, table.list th.r { text-align: right; }
+  .who b { display: block; color: var(--ink); font-weight: 600; font-size: 13px; }
+  .who span { font-size: 11.5px; color: var(--ink-3); }
+  .bar { height: 6px; border-radius: 6px; background: var(--line-2); overflow: hidden; margin-top: 5px; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+  .rate { font-weight: 600; }
+  .phone { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .phone svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .callbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 7px; border: 1px solid #c9d9ee; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 12px; white-space: nowrap; }
+  .callbtn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; background: var(--bg); color: var(--ink-2); border: 1px solid var(--line); }
+  .pill.today { background: #fff4e0; color: #8a5a12; border-color: #f1dcb4; }
+  .foot { padding: 10px 18px 12px; color: var(--accent); font-weight: 600; font-size: 12.5px; border-top: 1px solid var(--line); }
+  .card.flex { display: flex; flex-direction: column; }
+  .card.flex .body { flex: 1; }
+  #doctors td { padding-top: 16px; padding-bottom: 16px; }
+</style>
+</head>
+<body>
+  <aside>
+    <div class="brand"><img src="../../public/logo-wordmark.png" alt="" /></div>
+    <div class="clinic">
+      <div class="av">SF</div>
+      <div><b>Sunrise Family Clinic</b><span>Vijayawada</span></div>
+    </div>
+    <nav>
+      <a><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h4"/></svg>Front desk<span class="count">38</span></a>
+      <a><svg viewBox="0 0 24 24"><path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-1"/><circle cx="20" cy="12" r="2"/></svg>Doctor&rsquo;s workspace</a>
+      <a class="on"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard</a>
+      <a><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg>Reception chats<span class="count">2</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="me">SR</div>
+      <div><b>Dr. Srinivas Rao</b><span>Clinic owner</span></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div>
+        <h1>Dashboard</h1>
+        <div class="sub">13 Nov – 12 Dec 2026 · compared with the previous 30 days</div>
+      </div>
+      <div class="seg"><span>7 days</span><span class="on">30 days</span><span>90 days</span></div>
+      <div class="doc-filter">All doctors <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    </div>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="row2">
+      <div class="card">
+        <div class="card-head">
+          <h2>Appointments by day</h2>
+          <span class="hint">by outcome</span>
+          <div class="legend right">
+            <span><i style="background:var(--accent)"></i>Completed</span>
+            <span><i style="background:var(--amber)"></i>No-show</span>
+            <span><i style="background:var(--grey)"></i>Cancelled</span>
+            <span><i style="background:var(--pale);outline:1px dashed #9fb0c6;outline-offset:-1px"></i>Not closed</span>
+          </div>
+        </div>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Busiest days and hours</h2>
+          <span class="right busiest">Busiest: <b>Mon &amp; Thu, 6–8 PM</b></span>
+        </div>
+        <div class="heat" id="heat"></div>
+      </div>
+    </section>
+
+    <section class="row3">
+      <div class="card flex">
+        <div class="card-head"><h2>Doctors</h2><span class="hint">last 30 days</span></div>
+        <div class="body">
+          <table class="list" id="doctors">
+            <thead><tr><th>Doctor</th><th class="r">Appointments</th><th class="r">Completed</th><th class="r">No-show rate</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card flex">
+        <div class="card-head"><h2>Follow-ups due</h2><span class="hint">next 7 days</span><span class="right pill">23 due</span></div>
+        <div class="body">
+          <table class="list" id="followups"><tbody></tbody></table>
+        </div>
+        <div class="foot">View all 23 follow-ups →</div>
+      </div>
+      <div class="card flex">
+        <div class="card-head"><h2>No-shows to call back</h2><span class="hint">last 7 days</span><span class="right pill">14 patients</span></div>
+        <div class="body">
+          <table class="list" id="noshows"><tbody></tbody></table>
+        </div>
+        <div class="foot">View all 14 no-shows →</div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  // ---------- Sample data (deterministic) ----------
+  let seed = 20261212;
+  const rnd = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
+  const ri = (a, b) => Math.round(a + rnd() * (b - a));
+
+  // 30 days: 13 Nov (Fri) .. 12 Dec 2026 (Sat).
+  const start = new Date(2026, 10, 13);
+  const base = [15, 49, 43, 41, 48, 42, 46]; // Sun..Sat
+  const days = [];
+  for (let i = 0; i < 30; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const total = base[d.getDay()] + ri(-4, 5);
+    const noshow = Math.max(0, Math.round(total * (0.045 + rnd() * 0.035)));
+    const cancelled = Math.max(0, Math.round(total * (0.05 + rnd() * 0.05)));
+    let open = 0;
+    if (i === 29) open = 17;          // today: evening session still running
+    else if (i === 28) open = 2;
+    else if (i === 25) open = 1;
+    const completed = total - noshow - cancelled - open;
+    days.push({ d, total, completed, noshow, cancelled, open });
+  }
+  const sum = (k) => days.reduce((s, x) => s + x[k], 0);
+  const T = { total: sum("total"), completed: sum("completed"), noshow: sum("noshow"), cancelled: sum("cancelled") };
+
+  // ---------- KPIs ----------
+  const fmt = (n) => n.toLocaleString("en-IN");
+  const kpis = [
+    { label: "Appointments", value: T.total, delta: 8, good: true },
+    { label: "Completed visits", value: T.completed, delta: 9, good: true },
+    { label: "No-shows", value: T.noshow, delta: -14, good: true },
+    { label: "Cancellations", value: T.cancelled, delta: 3, good: false },
+    { label: "New patients", value: 214, delta: 17, good: true },
+    { label: "WhatsApp bookings", value: Math.round(T.total * 0.64), delta: 24, good: true, extra: "64% of all" },
+  ];
+  document.getElementById("kpis").innerHTML = kpis.map((k) => `
+    <div class="card kpi">
+      <div class="label">${k.label}</div>
+      <div class="value num">${fmt(k.value)}</div>
+      <span class="delta ${k.good ? "good" : "bad"}">${k.delta > 0 ? "▲" : "▼"} ${Math.abs(k.delta)}%</span>
+      <span class="vs">${k.extra ?? "vs previous 30 days"}</span>
+    </div>`).join("");
+
+  // ---------- Stacked bar chart ----------
+  (() => {
+    const W = 880, H = 300, padL = 30, padB = 24, padT = 8;
+    const max = 60, cw = (W - padL) / days.length, bw = cw * 0.62;
+    const y = (v) => H - padB - (v / max) * (H - padB - padT);
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+    for (const g of [0, 20, 40, 60]) {
+      s += `<line x1="${padL}" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="${g ? "#eef0f3" : "#dfe2e7"}" />`;
+      s += `<text class="axis" x="${padL - 8}" y="${y(g) + 4}" text-anchor="end">${g}</text>`;
+    }
+    days.forEach((x, i) => {
+      const cx = padL + i * cw + (cw - bw) / 2;
+      let acc = 0;
+      const seg = (v, fill, extra = "") => {
+        if (!v) return;
+        const top = y(acc + v), h = y(acc) - top;
+        s += `<rect x="${cx}" y="${top}" width="${bw}" height="${Math.max(h - 1, 0)}" fill="${fill}" ${extra}/>`;
+        acc += v;
+      };
+      seg(x.completed, "#0a5baa");
+      seg(x.noshow, "#e0a13a");
+      seg(x.cancelled, "#b7bec9");
+      seg(x.open, "#dfe5ee", 'stroke="#9fb0c6" stroke-dasharray="2 2"');
+      const dd = x.d.getDate(), mon = x.d.getMonth();
+      if (i % 4 === 1 || i === 29) {
+        const lab = i === 29 ? "Today" : `${dd} ${mon === 10 ? "Nov" : "Dec"}`;
+        s += `<text class="axis" x="${cx + bw / 2}" y="${H - 6}" text-anchor="middle">${lab}</text>`;
+      }
+      if (x.d.getDay() === 0) s += `<text class="axis" x="${cx + bw / 2}" y="${y(x.total) - 5}" text-anchor="middle" font-size="9.5">Sun</text>`;
+    });
+    s += `</svg>`;
+    document.getElementById("chart").innerHTML = s;
+  })();
+
+  // ---------- Heatmap ----------
+  (() => {
+    const hours = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+    const lab = (h) => (h === 12 ? "12p" : h > 12 ? `${h - 12}p` : `${h}a`);
+    const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const morning = { 9: 0.55, 10: 0.9, 11: 0.85, 12: 0.6, 13: 0.2 };
+    const evening = { 17: 0.45, 18: 0.85, 19: 1, 20: 0.7 };
+    const dayW = [1.0, 0.86, 0.82, 0.97, 0.84, 0.93, 0.3];
+    const color = (v) => {
+      if (v < 0.04) return "#f3f5f8";
+      const stops = ["#e3edf8", "#b9d2ee", "#7eaedf", "#3d82c9", "#0a5baa", "#0b2a66"];
+      return stops[Math.min(stops.length - 1, Math.floor(v * stops.length))];
+    };
+    let s = `<table><thead><tr><th></th>${hours.map((h) => `<th>${lab(h)}</th>`).join("")}</tr></thead><tbody>`;
+    dayNames.forEach((dn, di) => {
+      s += `<tr><th>${dn}</th>`;
+      hours.forEach((h) => {
+        let v = (morning[h] ?? evening[h] ?? 0) * dayW[di];
+        if (di === 6 && h >= 13) v = 0; // Sunday: morning only
+        if (v) v = Math.min(0.999, Math.max(0, v + (rnd() - 0.5) * 0.12));
+        s += `<td style="background:${color(v)}"></td>`;
+      });
+      s += `</tr>`;
+    });
+    s += `</tbody></table>
+      <div class="scale">Fewer <span style="background:#e3edf8"></span><span style="background:#7eaedf"></span><span style="background:#0a5baa"></span><span style="background:#0b2a66"></span> More</div>`;
+    document.getElementById("heat").innerHTML = s;
+  })();
+
+  // ---------- Doctors ----------
+  (() => {
+    const anil = { appts: Math.round(T.total * 0.56), ns: 0.049 };
+    const meera = { appts: T.total - anil.appts, ns: 0 };
+    anil.noshow = Math.round(anil.appts * anil.ns);
+    meera.noshow = T.noshow - anil.noshow;
+    anil.completed = Math.round(T.completed * 0.565);
+    meera.completed = T.completed - anil.completed;
+    const rows = [
+      { name: "Dr. Anil Kumar", role: "General Physician", ...anil },
+      { name: "Dr. Meera Rao", role: "Paediatrics", ...meera },
+    ];
+    document.querySelector("#doctors tbody").innerHTML = rows.map((r) => {
+      const rate = (r.noshow / r.appts) * 100;
+      return `<tr>
+        <td class="who"><b>${r.name}</b><span>${r.role}</span>
+          <div class="bar"><i style="width:${(r.appts / T.total) * 100}%"></i></div></td>
+        <td class="r num">${fmt(r.appts)}</td>
+        <td class="r num">${fmt(r.completed)}</td>
+        <td class="r num rate">${rate.toFixed(1)}%</td>
+      </tr>`;
+    }).join("") + `<tr><td class="who"><b>All doctors</b><span>2 doctors · 2 sessions a day</span></td>
+        <td class="r num"><b>${fmt(T.total)}</b></td><td class="r num"><b>${fmt(T.completed)}</b></td>
+        <td class="r num rate">${((T.noshow / T.total) * 100).toFixed(1)}%</td></tr>`;
+  })();
+
+  // ---------- Follow-ups and no-shows ----------
+  const phoneIcon = `<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>`;
+  const followups = [
+    ["Ravi Teja Nalla", "Dr. Anil Kumar", "Mon 14 Dec", "98••• ••214", true],
+    ["Aarav Varma", "Dr. Meera Rao", "Mon 14 Dec", "90••• ••587", true],
+    ["Sunitha Reddy", "Dr. Anil Kumar", "Tue 15 Dec", "99••• ••032"],
+    ["Mohammed Imran", "Dr. Anil Kumar", "Wed 16 Dec", "81••• ••760"],
+    ["Harika Devi P.", "Dr. Meera Rao", "Thu 17 Dec", "70••• ••419"],
+  ];
+  document.querySelector("#followups tbody").innerHTML = followups.map(([n, doc, when, ph, soon]) => `
+    <tr><td class="who"><b>${n}</b><span>${doc}</span></td>
+      <td><span class="pill ${soon ? "today" : ""}">${when}</span></td>
+      <td class="r"><span class="phone">${phoneIcon}${ph}</span></td></tr>`).join("");
+
+  const noshows = [
+    ["Venkatesh Gupta", "Yesterday, 7:30 PM", "Dr. Anil Kumar", "94••• ••118"],
+    ["Fathima Begum", "Yesterday, 11:15 AM", "Dr. Meera Rao", "96••• ••905"],
+    ["Kiran Kumar Y.", "Wed 9 Dec, 6:45 PM", "Dr. Anil Kumar", "88••• ••341"],
+    ["Lakshmi Prasanna K.", "Tue 8 Dec, 10:30 AM", "Dr. Meera Rao", "93••• ••276"],
+    ["Srinivas P.", "Mon 7 Dec, 8:00 PM", "Dr. Anil Kumar", "79••• ••653"],
+  ];
+  document.querySelector("#noshows tbody").innerHTML = noshows.map(([n, when, doc, ph]) => `
+    <tr><td class="who"><b>${n}</b><span>${when} · ${doc.replace("Dr. ", "Dr. ")}</span></td>
+      <td class="r"><span class="callbtn">${phoneIcon}Call</span></td></tr>`).join("");
+</script>
+</body>
+</html>

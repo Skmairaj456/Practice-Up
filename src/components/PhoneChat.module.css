@@ -1,0 +1,261 @@
+.figure {
+  margin: 0;
+  width: 100%;
+  max-width: 340px;
+}
+
+.phone {
+  padding: 10px;
+  border-radius: 46px;
+  background: #1c1d20;
+  border: 1px solid #000;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 640px;
+  overflow: hidden;
+  border-radius: 37px;
+  background: #efeae2;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.38;
+  color: #111b21;
+}
+
+/* Status bar */
+.status {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 12px 22px 6px 28px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.island {
+  width: 86px;
+  height: 24px;
+  border-radius: 20px;
+  background: #1c1d20;
+}
+
+.statusIcons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.signal {
+  width: 16px;
+  height: 10px;
+  background:
+    linear-gradient(#111b21 0 0) 0 100% / 3px 40% no-repeat,
+    linear-gradient(#111b21 0 0) 4px 100% / 3px 60% no-repeat,
+    linear-gradient(#111b21 0 0) 8px 100% / 3px 80% no-repeat,
+    linear-gradient(#111b21 0 0) 12px 100% / 3px 100% no-repeat;
+}
+
+.battery {
+  width: 22px;
+  height: 11px;
+  border: 1.5px solid #111b21;
+  border-radius: 3px;
+  background: linear-gradient(#111b21 0 0) 1px 1px / 70% calc(100% - 2px) no-repeat;
+}
+
+/* Chat header */
+.chatHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 10px 10px;
+  background: #fff;
+  border-bottom: 1px solid #e9edef;
+}
+
+.back {
+  font-size: 26px;
+  line-height: 1;
+  color: #111b21;
+  margin-top: -3px;
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f6e7cf;
+  color: #8a5a12;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.who {
+  display: grid;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sub {
+  font-size: 12px;
+  color: #54656f;
+}
+
+/* Scrolls internally, anchored to the latest message. */
+.scroller {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.fromStart {
+  flex-direction: column;
+}
+
+.scroller:focus-visible {
+  outline-offset: -3px;
+}
+
+.chat {
+  list-style: none;
+  margin: 0;
+  padding: 10px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.day {
+  align-self: center;
+  margin-bottom: 4px;
+}
+
+.day span {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 7px;
+  background: #fff;
+  color: #54656f;
+  font-size: 12px;
+}
+
+.row {
+  display: flex;
+  max-width: none;
+}
+
+.out {
+  justify-content: flex-end;
+}
+
+.in {
+  justify-content: flex-start;
+}
+
+.group {
+  max-width: 84%;
+  display: grid;
+  gap: 2px;
+}
+
+.bubble {
+  position: relative;
+  margin: 0;
+  max-width: 84%;
+  padding: 6px 8px 7px 9px;
+  border-radius: 8px;
+  box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.13);
+  overflow-wrap: anywhere;
+}
+
+.group .bubble {
+  max-width: none;
+}
+
+.out .bubble {
+  background: #d9fdd3;
+  border-top-right-radius: 2px;
+}
+
+.in .bubble {
+  background: #fff;
+  border-top-left-radius: 2px;
+}
+
+.meta {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 6px 0 -4px 10px;
+  font-size: 11px;
+  color: #54656f;
+  line-height: 1;
+}
+
+.ticks {
+  width: 16px;
+  height: 11px;
+  color: #53bdeb;
+}
+
+.buttons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.buttons li {
+  max-width: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.13);
+  color: #027eb5;
+  font-weight: 500;
+  text-align: center;
+}
+
+.composer {
+  padding: 8px 10px 14px;
+}
+
+.composer span {
+  display: block;
+  padding: 9px 16px;
+  border-radius: 22px;
+  background: #fff;
+  color: #5f6f79;
+}
+
+.caption {
+  margin-top: 0.9rem;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+@media (max-width: 400px) {
+  .screen {
+    height: 580px;
+  }
+}
