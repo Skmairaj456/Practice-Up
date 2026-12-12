@@ -1,7 +1,8 @@
 /**
  * Business details for the whole site, kept in one place.
  *
- * Replace every {{PLACEHOLDER}} below with the real value. These details are
+ * Replace every {{PLACEHOLDER}} below with the real value. Until then, that line is
+ * hidden on the site. These details are
  * checked during Meta (WhatsApp Business) and payment-provider verification,
  * so they must match your Udyam certificate and each other exactly.
  */
@@ -9,17 +10,17 @@ export const site = {
   /** Brand name. Always written exactly like this. */
   name: "Practice Up",
 
-  /** Legal name of the business (a proprietorship). Will be "Practice Up". */
-  legalName: "{{BUSINESS_LEGAL_NAME}}",
+  /** Legal name of the business (a proprietorship). */
+  legalName: "Practice Up",
 
   /** Full postal address. Must match the Udyam certificate exactly. */
   address: "{{ADDRESS}}",
 
-  /** Contact email on the website's own domain, e.g. hello@yourdomain.in */
-  email: "{{EMAIL}}",
+  /** Contact email shown across the site. */
+  email: "Practiceuphyd@gmail.com",
 
   /** Contact phone number, written the way you want it shown, e.g. +91 98765 43210 */
-  phone: "{{PHONE}}",
+  phone: "+91 95504 83993",
 
   /** WhatsApp number for Practice Up itself, e.g. +91 98765 43210 */
   whatsappNumber: "{{WHATSAPP_NUMBER}}",

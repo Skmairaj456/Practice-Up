@@ -24,7 +24,7 @@ export default function Footer() {
           <h2 className={styles.heading}>Business details</h2>
           <address className={styles.address}>
             <strong>{site.legalName}</strong>
-            <span>{site.address}</span>
+            {!isPlaceholder(site.address) && <span>{site.address}</span>}
             <span>
               <a href={`mailto:${site.email}`}>{site.email}</a>
             </span>

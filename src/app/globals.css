@@ -388,3 +388,15 @@ li {
   }
 }
 
+/* Comfortable tap targets on phones, tablets and touch screens. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .arrow-link::after {
+    white-space: pre;
+  }
+}

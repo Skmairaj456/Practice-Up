@@ -1,4 +1,4 @@
-import { site } from "@/site.config";
+import { isPlaceholder, phoneDigits, site } from "@/site.config";
 
 export default function LegalPage({
   title,
@@ -37,11 +37,15 @@ export function BusinessIdentity() {
       <strong>{site.legalName}</strong>
       {site.legalName !== site.name && <> (trading as {site.name})</>}
       <br />
-      {site.address}
-      <br />
+      {!isPlaceholder(site.address) && (
+        <>
+          {site.address}
+          <br />
+        </>
+      )}
       Email: <a href={`mailto:${site.email}`}>{site.email}</a>
       <br />
-      Phone: {site.phone}
+      Phone: <a href={`tel:${phoneDigits(site.phone)}`}>{site.phone}</a>
     </address>
   );
 }

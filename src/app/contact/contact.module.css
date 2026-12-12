@@ -44,3 +44,20 @@
     grid-column: 6 / span 7;
   }
 }
+
+/* Comfortable tap targets on phones, tablets and touch screens. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .list > div {
+    padding-block: 0.6rem 0.3rem;
+  }
+
+  .list dd {
+    margin-top: 0;
+  }
+
+  .list dd > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

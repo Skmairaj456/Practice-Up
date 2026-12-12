@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { phoneDigits, site } from "@/site.config";
+import { isPlaceholder, phoneDigits, site } from "@/site.config";
 import styles from "./TalkToUs.module.css";
 
 /** Closing section with real contact options, not just a form. */
@@ -32,10 +32,12 @@ export default function TalkToUs({
             <dt>Phone</dt>
             <dd>{tel ? <a href={`tel:${tel}`}>{site.phone}</a> : site.phone}</dd>
           </div>
-          <div>
-            <dt>Office</dt>
-            <dd>{site.address}</dd>
-          </div>
+          {!isPlaceholder(site.address) && (
+            <div>
+              <dt>Office</dt>
+              <dd>{site.address}</dd>
+            </div>
+          )}
         </dl>
       </div>
     </section>

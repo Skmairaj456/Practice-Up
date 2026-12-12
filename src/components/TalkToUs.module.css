@@ -32,3 +32,17 @@
     align-self: end;
   }
 }
+
+/* Comfortable tap targets on phones, tablets and touch screens. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .details > div {
+    align-items: center;
+    padding-block: 0.4rem;
+  }
+
+  .details a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

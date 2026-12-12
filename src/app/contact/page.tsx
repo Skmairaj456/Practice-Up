@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
-import { phoneDigits, site } from "@/site.config";
+import { isPlaceholder, phoneDigits, site } from "@/site.config";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
@@ -44,28 +44,28 @@ export default function ContactPage() {
                 <dt>Phone</dt>
                 <dd>{tel ? <a href={`tel:${tel}`}>{site.phone}</a> : site.phone}</dd>
               </div>
-              <div>
-                <dt>WhatsApp</dt>
-                <dd>
-                  {wa ? (
+              {wa && (
+                <div>
+                  <dt>WhatsApp</dt>
+                  <dd>
                     <a href={`https://wa.me/${wa}`} rel="noopener">
                       {site.whatsappNumber}
                     </a>
-                  ) : (
-                    site.whatsappNumber
-                  )}
-                </dd>
-              </div>
-              <div>
-                <dt>Address</dt>
-                <dd>
-                  <address>
-                    {site.legalName}
-                    <br />
-                    {site.address}
-                  </address>
-                </dd>
-              </div>
+                  </dd>
+                </div>
+              )}
+              {!isPlaceholder(site.address) && (
+                <div>
+                  <dt>Address</dt>
+                  <dd>
+                    <address>
+                      {site.legalName}
+                      <br />
+                      {site.address}
+                    </address>
+                  </dd>
+                </div>
+              )}
             </dl>
           </aside>
 

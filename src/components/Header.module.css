@@ -126,3 +126,21 @@
     font-size: 0.9375rem;
   }
 }
+
+/* Short landscape phones: let the open menu scroll instead of running off the screen. */
+@media (max-width: 899px) {
+  .nav {
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+  }
+}
+
+/* Tablets in landscape show the desktop menu but are used by touch. */
+@media (min-width: 900px) and (pointer: coarse) {
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

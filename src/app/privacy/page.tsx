@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage, { BusinessIdentity } from "@/components/LegalPage";
-import { site } from "@/site.config";
+import { isPlaceholder, phoneDigits, site } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -21,9 +21,9 @@ export default function PrivacyPage() {
 
       <h2 id="who-we-are">1. Who we are</h2>
       <p>
-        {site.name} is clinic software for clinics and doctors in India. It is run by{" "}
-        {site.legalName}, a sole proprietorship registered in India (&ldquo;{site.name}&rdquo;,
-        &ldquo;we&rdquo;, &ldquo;us&rdquo;). Our contact details:
+        {site.name} is clinic software for clinics and doctors in India. {site.legalName} is
+        a sole proprietorship registered in India (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;,
+        &ldquo;us&rdquo;). Our contact details:
       </p>
       <BusinessIdentity />
 
@@ -220,13 +220,22 @@ export default function PrivacyPage() {
       <h2 id="grievance">13. Grievance Officer</h2>
       <p>For questions or complaints about personal data, contact our Grievance Officer:</p>
       <address style={{ fontStyle: "normal" }}>
-        <strong>{site.grievanceOfficerName}</strong>, Grievance Officer, {site.name}
+        {!isPlaceholder(site.grievanceOfficerName) && (
+          <>
+            <strong>{site.grievanceOfficerName}</strong>,{" "}
+          </>
+        )}
+        Grievance Officer, {site.name}
         <br />
-        {site.address}
-        <br />
+        {!isPlaceholder(site.address) && (
+          <>
+            {site.address}
+            <br />
+          </>
+        )}
         Email: <a href={`mailto:${site.email}`}>{site.email}</a>
         <br />
-        Phone: {site.phone}
+        Phone: <a href={`tel:${phoneDigits(site.phone)}`}>{site.phone}</a>
       </address>
       <p>
         We will acknowledge your complaint promptly and respond within the time required by law.

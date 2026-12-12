@@ -19,7 +19,7 @@ export default function TermsPage() {
 
       <h2 id="who-we-are">1. Who we are</h2>
       <p>
-        {site.name} is run by {site.legalName}, a sole proprietorship registered in India
+        {site.legalName} is a sole proprietorship registered in India
         (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;).
       </p>
       <BusinessIdentity />
